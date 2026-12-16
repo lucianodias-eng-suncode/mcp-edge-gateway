@@ -6,6 +6,8 @@ Part of the [engineering portfolio index](https://github.com/lucianodias-eng-sun
 
 A small, stateless **Model Context Protocol** server on **Cloudflare Workers**, built on the official TypeScript SDK v2. It serves both the `2026-07-28` stateless revision and clients that still use the 2025 `initialize` handshake.
 
+Tested in CI on Linux, macOS and Windows.
+
 ## Verify in two minutes
 
 ```bash
