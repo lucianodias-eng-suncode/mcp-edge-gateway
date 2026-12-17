@@ -58,3 +58,7 @@ Try it with the MCP Inspector (`npx @modelcontextprotocol/inspector`), transport
 - A static bearer token is not OAuth. For multi-user production use MCP authorization (OAuth).
 - `screen_untrusted_input` is a heuristic signal, **not** a prompt-injection firewall.
 - No rate limiting is built in; add Cloudflare rate limiting in front.
+
+## Contact
+
+contact@digitalprojects.dev
