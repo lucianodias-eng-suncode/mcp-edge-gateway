@@ -40,7 +40,7 @@ Requires Node 22 or newer. No API keys or cloud account needed.
 ```bash
 git clone https://github.com/lucianodias-eng-suncode/mcp-edge-gateway && cd mcp-edge-gateway
 npm ci && npm test
-npm run dev       # http://localhost:8787/mcp  (health check: /health)
+npm run dev       # http://localhost:8787  (status page /, JSON /health, MCP endpoint /mcp)
 ```
 
 End-to-end check: `scripts/smoke.sh` (local) or `scripts/smoke.sh <url>` (deployed). Try it with the MCP Inspector (`npx @modelcontextprotocol/inspector`), transport **Streamable HTTP**.
@@ -62,7 +62,8 @@ End-to-end check: `scripts/smoke.sh` (local) or `scripts/smoke.sh <url>` (deploy
 
 ## Demo and next steps
 
-- **Live demo:** none. The server has not been deployed; CI proves packaging with `wrangler deploy --dry-run`. Run it locally as shown above.
+- **Live demo:** a read-only deployment is configured for `https://mcp-demo.digitalprojects.dev` (see Deploy below). This README links the URL only after the maintainer's deploy script has checked `GET /` and `GET /health` there.
+- **Public routes:** `/` is a minimal status page, `/health` returns `{"status":"ok","name","version","routes"}`, `/mcp` is the MCP endpoint (Streamable HTTP, use an MCP client).
 - **Not implemented yet:** OAuth-based MCP authorization, built-in rate limiting, a hosted demo endpoint.
 
 ## Project documentation
@@ -71,6 +72,17 @@ End-to-end check: `scripts/smoke.sh` (local) or `scripts/smoke.sh <url>` (deploy
 - [Contributing](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md)
 - [Repository brief (PDF)](mcp-edge-gateway-dec-2026.pdf)
+
+## Deploy
+
+Needs a Cloudflare account that holds the `digitalprojects.dev` zone (for a fork, change the `routes` pattern in `wrangler.toml`).
+
+```bash
+npx wrangler login   # once, opens the browser; no secret is typed in a file or chat
+npm run deploy       # custom domain mcp-demo.digitalprojects.dev, workers.dev disabled
+```
+
+The demo sets no `MCP_AUTH_TOKEN`, so `/mcp` is open. It is safe to leave open because both tools only analyse the text they receive and nothing is stored. Set the token (`npx wrangler secret put MCP_AUTH_TOKEN`) before adding any tool that reads or changes data.
 
 ## Contact
 

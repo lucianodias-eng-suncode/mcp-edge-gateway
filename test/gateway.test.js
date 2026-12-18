@@ -57,3 +57,17 @@ test("enforces origin, token and payload limit", async () => {
   assert.equal((await post({}, "{}", { MCP_AUTH_TOKEN: "t" })).status, 401);
   assert.equal((await post({}, "x".repeat(40_000))).status, 413);
 });
+
+test("serves a status page and a health document", async () => {
+  const root = await worker.fetch(new Request("http://localhost:8787/"));
+  assert.equal(root.status, 200);
+  assert.match(root.headers.get("content-type"), /text\/html/);
+  assert.match(await root.text(), /mcp-edge-gateway/);
+
+  const health = await worker.fetch(new Request("http://localhost:8787/health"));
+  assert.equal(health.status, 200);
+  assert.deepEqual(await health.json(), {
+    status: "ok", name: "mcp-edge-gateway", version: "1.0.0", routes: ["/", "/health", "/mcp"],
+  });
+  assert.equal((await worker.fetch(new Request("http://localhost:8787/other"))).status, 404);
+});
