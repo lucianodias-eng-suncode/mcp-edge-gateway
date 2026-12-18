@@ -65,6 +65,13 @@ End-to-end check: `scripts/smoke.sh` (local) or `scripts/smoke.sh <url>` (deploy
 - **Live demo:** none. The server has not been deployed; CI proves packaging with `wrangler deploy --dry-run`. Run it locally as shown above.
 - **Not implemented yet:** OAuth-based MCP authorization, built-in rate limiting, a hosted demo endpoint.
 
+## Project documentation
+
+- [Architecture decisions](docs/adr/0001-key-architecture-decisions.md)
+- [Contributing](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Repository brief (PDF)](mcp-edge-gateway-dec-2026.pdf)
+
 ## Contact
 
 contact@digitalprojects.dev

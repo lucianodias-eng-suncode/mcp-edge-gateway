@@ -1,0 +1,332 @@
+%PDF-1.4
+%¿÷¢þ
+1 0 obj
+<< /PageMode /UseNone /Pages 3 0 R /Type /Catalog >>
+endobj
+2 0 obj
+<< /Author (L.G.D. / SUN CODE .dev Solutions) /CreationDate (D:20000101000000+00'00') /Creator (L.G.D. / SUN CODE .dev Solutions) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (L.G.D. / SUN CODE .dev Solutions) /Subject (MCP Edge Gateway: repository brief) /Title (MCP Edge Gateway repository brief) /Trapped /False >>
+endobj
+3 0 obj
+<< /Count 1 /Kids [ 4 0 R ] /Type /Pages >>
+endobj
+4 0 obj
+<< /Contents 5 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 3 0 R /Resources << /Font 6 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] >> /Rotate 0 /Trans << >> /Type /Page >>
+endobj
+5 0 obj
+<< /Length 6786 >>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 62.69291 772.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 -3 Tm /F2 15 Tf 12 TL (MCP Edge Gateway: repository brief) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 751.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Links) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 736.3661 cm
+q
+BT 1 0 0 1 0 3 Tm 12.5 TL /F2 9.5 Tf 0 0 0 rg (Live:) Tj /F1 9.5 Tf ( none \(not deployed; CI proves packaging with a dry run\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 723.8661 cm
+q
+BT 1 0 0 1 0 3 Tm 12.5 TL /F2 9.5 Tf 0 0 0 rg (Repository:) Tj /F1 9.5 Tf ( https://github.com/lucianodias-eng-suncode/mcp-edge-gateway) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 711.3661 cm
+q
+BT 1 0 0 1 0 3 Tm 12.5 TL /F2 9.5 Tf 0 0 0 rg (CI:) Tj /F1 9.5 Tf ( https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/actions) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 686.3661 cm
+q
+BT 1 0 0 1 0 15.5 Tm 12.5 TL /F2 9.5 Tf 0 0 0 rg (Zip:) Tj /F1 9.5 Tf ( https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/releases/latest/download/mcp-edge-gatew) Tj  T* (ay.zip) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 665.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Pain) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 637.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 9.5 Tf 12.5 TL (An MCP server exposes tools to AI clients. Without checks at the edge, malformed arguments, foreign origins) Tj T* (and oversized bodies reach the tool logic.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 616.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Solution) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 575.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 28 Tm /F1 9.5 Tf 12.5 TL (A small stateless gateway on Cloudflare Workers, built on the official MCP SDK v2. It validates tool arguments) Tj T* -0.06118 Tw (with Zod, checks the browser Origin, enforces an optional bearer token and limits the request body. It serves the) Tj T* 0 Tw (2026-07-28 stateless revision and clients that still use the 2025 handshake.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 554.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Pitch \(30 seconds\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 526.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 9.5 Tf 12.5 TL (MCP Edge Gateway: a stateless MCP server on Cloudflare Workers that checks schema, origin, token and) Tj T* -0.027512 Tw (payload size on every call. Tested with a real MCP client on two protocol eras, in CI on three operating systems.) Tj T* 0 Tw ET
+Q
+Q
+q
+1 0 0 1 62.69291 505.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Interviewer questions) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 490.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Why stateless?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 477.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (The code keeps no session. Any Worker isolate can answer any request.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 462.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Why the official SDK?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 449.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (Protocol revisions, notifications and error codes are handled by the maintained implementation.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 434.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Is screen_untrusted_input a firewall?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 421.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (No. It matches four known phrasings and is trivially bypassable. It returns method heuristic-pattern-match.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 406.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Is it ready for many users?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 381.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 9.5 Tf 12.5 TL (No. A static bearer token is not OAuth, no rate limiting is built in, and without the token the server is open \(demo) Tj T* (mode\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 365.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (How do you know the limits work?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 353.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (The test 'enforces origin, token and payload limit' in test/gateway.test.js.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 332.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Audit pitch) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 316.8661 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL 0 0 0 rg (-) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 3 Tm /F1 9.5 Tf 12.5 TL (Origin allow-list, constant-time token comparison and a body limit that does not trust Content-Length.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 304.3661 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL 0 0 0 rg (-) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 3 Tm /F1 9.5 Tf 12.5 TL (Security headers on every response; the token is a Wrangler secret and is never committed.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 291.8661 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL 0 0 0 rg (-) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 3 Tm /F1 9.5 Tf 12.5 TL (CI: Linux, macOS and Windows with Node 22 and 26; unit tests, smoke test and wrangler deploy --dry-run.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 279.3661 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL 0 0 0 rg (-) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 3 Tm /F1 9.5 Tf 12.5 TL (Known limits: demo mode is open, no OAuth, no rate limiting, heuristic screening only.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 258.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Commands) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 242.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Install and test) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 231.8661 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 8 2.5 Tm /F3 8.5 Tf 11 TL (npm ci && npm test) Tj T* ET
+Q
+q
+1 0 0 1 62.69291 219.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (Where: Terminal or Codespaces \(Node 22 or newer\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 203.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Run locally) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 192.8661 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 8 2.5 Tm /F3 8.5 Tf 11 TL (npm run dev) Tj T* ET
+Q
+q
+1 0 0 1 62.69291 180.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (Where: Terminal; MCP endpoint http://localhost:8787/mcp, health check /health) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 164.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (End-to-end check) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 153.8661 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 8 2.5 Tm /F3 8.5 Tf 11 TL (scripts/smoke.sh) Tj T* ET
+Q
+q
+1 0 0 1 62.69291 141.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (Where: Terminal, with the local server or with a URL as argument) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 125.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Packaging check) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 114.8661 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 8 2.5 Tm /F3 8.5 Tf 11 TL (npx wrangler deploy --dry-run) Tj T* ET
+Q
+q
+1 0 0 1 62.69291 102.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (Where: Terminal; nothing is deployed) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+6 0 obj
+<< /F1 7 0 R /F2 8 0 R /F3 9 0 R >>
+endobj
+7 0 obj
+<< /BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font >>
+endobj
+8 0 obj
+<< /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font >>
+endobj
+9 0 obj
+<< /BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000429 00000 n 
+0000000488 00000 n 
+0000000687 00000 n 
+0000007524 00000 n 
+0000007575 00000 n 
+0000007682 00000 n 
+0000007794 00000 n 
+trailer << /Info 2 0 R /Root 1 0 R /Size 10 /ID [<2322370a6bb900a20c7d47a8d8ad69e2><31415926535897932384626433832795>] >>
+startxref
+7899
+%%EOF
