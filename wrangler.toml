@@ -3,6 +3,10 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
 
+# Public read-only demo on a custom domain; the workers.dev URL stays off.
+workers_dev = false
+routes = [{ pattern = "mcp-demo.digitalprojects.dev", custom_domain = true }]
+
 [vars]
 ALLOWED_ORIGIN_HOSTS = "localhost,127.0.0.1"
 MAX_PAYLOAD_BYTES = "32768"

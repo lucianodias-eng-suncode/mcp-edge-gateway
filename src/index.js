@@ -5,6 +5,7 @@
 import { McpServer, createMcpHandler, originValidationResponse } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import { reviewServiceSpec, screenUntrustedInput } from "./tools.js";
+import pkg from "../package.json" with { type: "json" };
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -14,11 +15,22 @@ const SECURITY_HEADERS = {
   "Cache-Control": "no-store",
 };
 const DEFAULT_MAX_BYTES = 32_768;
+const PUBLIC_ROUTES = ["/", "/health", "/mcp"];
+
+const STATUS_PAGE = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${pkg.name}</title></head><body>
+<h1>${pkg.name}</h1>
+<p>Status: ok. Version ${pkg.version}.</p>
+<p>A stateless Model Context Protocol server on Cloudflare Workers. Read-only demo: its two tools only analyse the text they receive and store nothing.</p>
+<ul><li><a href="/health">/health</a>: JSON status</li><li>/mcp: MCP endpoint (Streamable HTTP, use an MCP client)</li></ul>
+<p><a href="https://github.com/lucianodias-eng-suncode/mcp-edge-gateway">Source code and documentation</a></p>
+</body></html>`;
 
 const asText = (data) => ({ content: [{ type: "text", text: JSON.stringify(data, null, 2) }] });
 
 function buildServer() {
-  const server = new McpServer({ name: "mcp-edge-gateway", version: "1.0.0" });
+  const server = new McpServer({ name: pkg.name, version: pkg.version });
 
   server.registerTool(
     "review_service_spec",
@@ -79,7 +91,14 @@ async function readLimited(request, limit) {
 export default {
   async fetch(request, env = {}) {
     const url = new URL(request.url);
-    if (url.pathname === "/health") return reply(200, { status: "ok" });
+    if (url.pathname === "/" && request.method === "GET") {
+      return new Response(STATUS_PAGE, {
+        headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": "default-src 'none'", ...SECURITY_HEADERS },
+      });
+    }
+    if (url.pathname === "/health" && request.method === "GET") {
+      return reply(200, { status: "ok", name: pkg.name, version: pkg.version, routes: PUBLIC_ROUTES });
+    }
     if (url.pathname !== "/mcp") return reply(404, { error: "Not found" });
 
     // DNS-rebinding defense: a browser Origin must be explicitly allowed.
