@@ -13,7 +13,7 @@ endobj
 << /Contents 5 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 3 0 R /Resources << /Font 6 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] >> /Rotate 0 /Trans << >> /Type /Page >>
 endobj
 5 0 obj
-<< /Length 6786 >>
+<< /Length 7185 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
 q
@@ -33,7 +33,7 @@ Q
 q
 1 0 0 1 62.69291 736.3661 cm
 q
-BT 1 0 0 1 0 3 Tm 12.5 TL /F2 9.5 Tf 0 0 0 rg (Live:) Tj /F1 9.5 Tf ( none \(not deployed; CI proves packaging with a dry run\)) Tj T* ET
+BT 1 0 0 1 0 3 Tm 12.5 TL /F2 9.5 Tf 0 0 0 rg (Live:) Tj /F1 9.5 Tf ( https://mcp-demo.digitalprojects.dev) Tj T* ET
 Q
 Q
 q
@@ -283,17 +283,37 @@ q
 1 0 0 1 62.69291 125.8661 cm
 q
 0 0 0 rg
-BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Packaging check) Tj T* ET
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Live check) Tj T* ET
 Q
 Q
 q
 1 0 0 1 62.69291 114.8661 cm
 %PreformattedPara
 0 0 0 rg
-BT 1 0 0 1 8 2.5 Tm /F3 8.5 Tf 11 TL (npx wrangler deploy --dry-run) Tj T* ET
+BT 1 0 0 1 8 2.5 Tm /F3 8.5 Tf 11 TL (curl -s https://mcp-demo.digitalprojects.dev/health) Tj T* ET
 Q
 q
 1 0 0 1 62.69291 102.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (Where: Terminal; expects HTTP 200 and a JSON status document) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 86.86614 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Packaging check) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 75.86614 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 8 2.5 Tm /F3 8.5 Tf 11 TL (npx wrangler deploy --dry-run) Tj T* ET
+Q
+q
+1 0 0 1 62.69291 63.36614 cm
 q
 0 0 0 rg
 BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (Where: Terminal; nothing is deployed) Tj T* ET
@@ -322,11 +342,11 @@ xref
 0000000429 00000 n 
 0000000488 00000 n 
 0000000687 00000 n 
-0000007524 00000 n 
-0000007575 00000 n 
-0000007682 00000 n 
-0000007794 00000 n 
+0000007923 00000 n 
+0000007974 00000 n 
+0000008081 00000 n 
+0000008193 00000 n 
 trailer << /Info 2 0 R /Root 1 0 R /Size 10 /ID [<2322370a6bb900a20c7d47a8d8ad69e2><31415926535897932384626433832795>] >>
 startxref
-7899
+8298
 %%EOF
