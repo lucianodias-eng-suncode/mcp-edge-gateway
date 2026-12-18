@@ -62,7 +62,7 @@ End-to-end check: `scripts/smoke.sh` (local) or `scripts/smoke.sh <url>` (deploy
 
 ## Demo and next steps
 
-- **Live demo:** a read-only deployment is configured for `https://mcp-demo.digitalprojects.dev` (see Deploy below). This README links the URL only after the maintainer's deploy script has checked `GET /` and `GET /health` there.
+- **Live demo:** https://mcp-demo.digitalprojects.dev (read-only; GET / and GET /health return HTTP 200, GET /mcp answers MCP requests; checked on 2026-12-18 with scripts/smoke.sh).
 - **Public routes:** `/` is a minimal status page, `/health` returns `{"status":"ok","name","version","routes"}`, `/mcp` is the MCP endpoint (Streamable HTTP, use an MCP client).
 - **Not implemented yet:** OAuth-based MCP authorization, built-in rate limiting, a hosted demo endpoint.
 
