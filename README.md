@@ -6,6 +6,8 @@
 
 Part of the [engineering portfolio index](https://github.com/lucianodias-eng-suncode/suncode-portfolio). This repository is self-contained. Tested in CI on Linux, macOS and Windows, on Node 22 and 26.
 
+> Quick guide in English, French, Portuguese and Luxembourgish: [Markdown](docs/mcp-edge-gateway-overview.md) · [PDF](docs/mcp-edge-gateway-overview.pdf)
+
 ## Overview
 
 - **Problem:** an MCP server exposes tools to AI clients. Without checks at the edge, malformed arguments, foreign origins and oversized bodies reach the tool logic.
