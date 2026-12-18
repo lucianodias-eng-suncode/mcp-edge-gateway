@@ -1,27 +1,20 @@
 # MCP Edge Gateway
 
-[![CI](https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/actions/workflows/ci.yml)
+**A stateless Model Context Protocol (MCP) server on Cloudflare Workers that validates every tool call: schema, origin, bearer token and payload size.**
 
-Part of the [engineering portfolio index](https://github.com/lucianodias-eng-suncode/suncode-portfolio). This repository is self-contained.
+[![CI](https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![node](https://img.shields.io/badge/node-%E2%89%A522-339933) ![MCP%20SDK](https://img.shields.io/badge/MCP%20SDK-2.5.0-5b3fd8) ![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers-f38020)
 
-A small, stateless **Model Context Protocol** server on **Cloudflare Workers**, built on the official TypeScript SDK v2. It serves both the `2026-07-28` stateless revision and clients that still use the 2025 `initialize` handshake.
+Part of the [engineering portfolio index](https://github.com/lucianodias-eng-suncode/suncode-portfolio). This repository is self-contained. Tested in CI on Linux, macOS and Windows, on Node 22 and 26.
 
-Tested in CI on Linux, macOS and Windows.
+## Overview
 
-## Verify in two minutes
+- **Problem:** an MCP server exposes tools to AI clients. Without checks at the edge, malformed arguments, foreign origins and oversized bodies reach the tool logic.
+- **Solution:** a small gateway built on the official MCP SDK (v2). It serves both the `2026-07-28` stateless revision and clients that still use the 2025 `initialize` handshake. Two example tools show the pattern: `review_service_spec` and `screen_untrusted_input`.
+- **Evidence, not claims:** the tests start the server and call it with a real MCP client from the SDK, on both protocol eras. CI also runs `wrangler deploy --dry-run` and an end-to-end smoke script.
 
-```bash
-git clone https://github.com/lucianodias-eng-suncode/mcp-edge-gateway && cd mcp-edge-gateway
-npm ci && npm test        # Node 22+
-```
+## Architecture and stack
 
-No API keys or cloud account needed.
-
-| Claim | Evidence |
-|---|---|
-| Works with real MCP clients on both protocol eras | [`test/gateway.test.js`](test/gateway.test.js): `lists and calls tools` |
-| Invalid arguments are rejected | same file: `rejects arguments that violate the schema` |
-| Origin, token and size limits are enforced | [`src/index.js`](src/index.js), test `enforces origin, token and payload limit` |
+JavaScript (ES modules), Cloudflare Workers, `@modelcontextprotocol/server` 2.5.0, Zod 4 for schemas, Wrangler 4 for local development and packaging.
 
 ```mermaid
 flowchart LR
@@ -33,18 +26,6 @@ flowchart LR
   H --> T2["screen_untrusted_input"]
 ```
 
-## Run locally
-
-```bash
-npm run dev       # http://localhost:8787/mcp  (health check: /health)
-```
-
-End-to-end check: `scripts/smoke.sh` (local) or `scripts/smoke.sh <url>` (deployed).
-
-Try it with the MCP Inspector (`npx @modelcontextprotocol/inspector`), transport **Streamable HTTP**.
-
-## Design decisions
-
 | Decision | Why |
 |---|---|
 | Official SDK instead of hand-rolled JSON-RPC | Protocol revisions, notifications and error codes are handled by the maintained implementation. |
@@ -52,12 +33,37 @@ Try it with the MCP Inspector (`npx @modelcontextprotocol/inspector`), transport
 | Schema validation with Zod | Invalid tool arguments never reach the business logic. |
 | Protocol-free tool logic (`src/tools.js`) | Testable and reusable outside MCP. |
 
-## Security notes and limits
+## Run and verify locally
 
-- Without the `MCP_AUTH_TOKEN` secret the server is **open** (demo mode). Set it before exposing it.
+Requires Node 22 or newer. No API keys or cloud account needed.
+
+```bash
+git clone https://github.com/lucianodias-eng-suncode/mcp-edge-gateway && cd mcp-edge-gateway
+npm ci && npm test
+npm run dev       # http://localhost:8787/mcp  (health check: /health)
+```
+
+End-to-end check: `scripts/smoke.sh` (local) or `scripts/smoke.sh <url>` (deployed). Try it with the MCP Inspector (`npx @modelcontextprotocol/inspector`), transport **Streamable HTTP**.
+
+| Claim | Evidence |
+|---|---|
+| Works with real MCP clients on both protocol eras | [`test/gateway.test.js`](test/gateway.test.js): `lists and calls tools` |
+| Invalid arguments are rejected | same file: `rejects arguments that violate the schema` |
+| Origin, token and size limits are enforced | [`src/index.js`](src/index.js), test `enforces origin, token and payload limit` |
+
+## Security and governance
+
+- Origin allow-list (`ALLOWED_ORIGIN_HOSTS`), constant-time bearer-token comparison and a hard body-size limit that does not trust `Content-Length`.
+- Security headers on every response. The token is a Wrangler secret (`npx wrangler secret put MCP_AUTH_TOKEN`) and is never committed.
+- Without `MCP_AUTH_TOKEN` the server is **open** (demo mode). Set it before exposing it.
 - A static bearer token is not OAuth. For multi-user production use MCP authorization (OAuth).
 - `screen_untrusted_input` is a heuristic signal, **not** a prompt-injection firewall.
 - No rate limiting is built in; add Cloudflare rate limiting in front.
+
+## Demo and next steps
+
+- **Live demo:** none. The server has not been deployed; CI proves packaging with `wrangler deploy --dry-run`. Run it locally as shown above.
+- **Not implemented yet:** OAuth-based MCP authorization, built-in rate limiting, a hosted demo endpoint.
 
 ## Contact
 
