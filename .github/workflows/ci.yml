@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15-intel, windows-latest]
+        node: [22, 26]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+      - run: scripts/smoke.sh
+      - run: npx wrangler deploy --dry-run
+
+  download:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NAME: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish a zip named after the repository
+        run: |
+          git archive --format=zip --prefix="$NAME/" -o "$NAME.zip" HEAD
+          gh release delete download --yes --cleanup-tag || true
+          gh release create download "$NAME.zip" --target "$GITHUB_SHA" --latest \
+            --title "Download" --notes "Full copy of the main branch, rebuilt after every green CI run."
