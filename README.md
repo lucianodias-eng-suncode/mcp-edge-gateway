@@ -2,7 +2,7 @@
 
 **A stateless Model Context Protocol (MCP) server on Cloudflare Workers that validates every tool call: schema, origin, bearer token and payload size.**
 
-[![CI](https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![node](https://img.shields.io/badge/node-%E2%89%A522-339933) ![MCP%20SDK](https://img.shields.io/badge/MCP%20SDK-2.5.0-5b3fd8) ![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers-f38020)
+[![CI](https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![node](https://img.shields.io/badge/node-%E2%89%A522-339933) ![MCP%20SDK](https://img.shields.io/badge/MCP%20SDK-2.6.0-5b3fd8) ![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers-f38020)
 
 Part of the [engineering portfolio index](https://github.com/lucianodias-eng-suncode/suncode-portfolio). This repository is self-contained. Tested in CI on Linux, macOS and Windows, on Node 22 and 26.
 
@@ -18,7 +18,7 @@ Part of the [engineering portfolio index](https://github.com/lucianodias-eng-sun
 
 ## Architecture and stack
 
-JavaScript (ES modules), Cloudflare Workers, `@modelcontextprotocol/server` 2.5.0, Zod 4 for schemas, Wrangler 4 for local development and packaging.
+JavaScript (ES modules), Cloudflare Workers, `@modelcontextprotocol/server` 2.6.0, Zod 4 for schemas, Wrangler 4 for local development and packaging.
 
 ```mermaid
 flowchart LR
