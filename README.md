@@ -68,7 +68,7 @@ End-to-end check: `scripts/smoke.sh` (local) or `scripts/smoke.sh <url>` (deploy
 
 - **Live demo:** https://mcp-demo.digitalprojects.dev (read-only; GET / and GET /health return HTTP 200, GET /mcp answers MCP requests; checked on 2026-12-18 with scripts/smoke.sh).
 - **Public routes:** `/` is a minimal status page, `/health` returns `{"status":"ok","name","version","routes"}`, `/mcp` is the MCP endpoint (Streamable HTTP, use an MCP client).
-- **Not implemented yet:** OAuth-based MCP authorization, built-in rate limiting, a hosted demo endpoint.
+- **Not implemented yet:** OAuth-based MCP authorization, built-in rate limiting.
 
 ## Project documentation
 
@@ -77,14 +77,16 @@ End-to-end check: `scripts/smoke.sh` (local) or `scripts/smoke.sh <url>` (deploy
 - [Security policy](SECURITY.md)
 - [Repository brief (PDF)](mcp-edge-gateway-dec-2026.pdf)
 
-## Deploy
+## Deploy your own copy (optional)
 
-Needs a Cloudflare account that holds the `digitalprojects.dev` zone (for a fork, change the `routes` pattern in `wrangler.toml`).
+You do not need any account with us to use, clone or test this project. To publish your own copy, you only need your own Cloudflare account. In `wrangler.toml`, delete the `routes` line and set `workers_dev = true`, then run:
 
 ```bash
-npx wrangler login   # once, opens the browser; no secret is typed in a file or chat
-npm run deploy       # custom domain mcp-demo.digitalprojects.dev, workers.dev disabled
+npx wrangler login
+npm run deploy
 ```
+
+Your copy will be published on your own `workers.dev` address.
 
 The demo sets no `MCP_AUTH_TOKEN`, so `/mcp` is open. It is safe to leave open because both tools only analyse the text they receive and nothing is stored. Set the token (`npx wrangler secret put MCP_AUTH_TOKEN`) before adding any tool that reads or changes data.
 
