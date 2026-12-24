@@ -1,12 +1,14 @@
 # MCP Edge Gateway
 
+**Documents, English · Português · Français:** [Project brief](mcp-edge-gateway-dec-2026.pdf) · [User manual](docs/mcp-edge-gateway-manual-dec-2026.pdf) · [Quick guide](docs/mcp-edge-gateway-quick-guide-dec-2026.pdf)
+
 **A stateless Model Context Protocol (MCP) server on Cloudflare Workers that validates every tool call: schema, origin, bearer token and payload size.**
 
 [![CI](https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lucianodias-eng-suncode/mcp-edge-gateway/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![node](https://img.shields.io/badge/node-%E2%89%A522-339933) ![MCP%20SDK](https://img.shields.io/badge/MCP%20SDK-2.6.0-5b3fd8) ![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers-f38020)
 
 Part of the [engineering portfolio index](https://github.com/lucianodias-eng-suncode/suncode-portfolio). This repository is self-contained. Tested in CI on Linux, macOS and Windows, on Node 22 and 26.
 
-> Quick guide: [Markdown](docs/mcp-edge-gateway-overview.md) · [PDF](docs/mcp-edge-gateway-overview.pdf)
+> Quick guide: [Markdown](docs/mcp-edge-gateway-overview.md)
 
 **User guide:** [English](docs/USER-GUIDE.md)
 
@@ -75,7 +77,6 @@ End-to-end check: `scripts/smoke.sh` (local) or `scripts/smoke.sh <url>` (deploy
 - [Architecture decisions](docs/adr/0001-key-architecture-decisions.md)
 - [Contributing](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md)
-- [Repository brief (PDF)](mcp-edge-gateway-dec-2026.pdf)
 
 ## Deploy your own copy (optional)
 
