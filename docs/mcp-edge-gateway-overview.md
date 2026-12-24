@@ -31,5 +31,7 @@ cd mcp-edge-gateway
 npm ci
 npm test             # run the tests
 npm run dev          # run locally (http://localhost:8787)
-npm run deploy       # publish to Cloudflare (needs your Cloudflare account)
+npm run deploy       # publish your own copy (see the note below)
 ```
+
+Before deploying your own copy: in `wrangler.toml`, delete the `routes` line and set `workers_dev = true`, then run `npx wrangler login`. You only need your own Cloudflare account.
